@@ -47,7 +47,6 @@
     <string name="settings_reset_done">进度已重置。</string>
     <string name="settings_licenses">开源许可</string>
     <string name="settings_debug_preview">笔画预览（调试）</string>
-    <string name="settings_tts_missing">此设备未安装部分文字转语音声音包。若无内置音频，该语言的“听”按钮将被禁用。</string>
 
     <string name="licenses_title">开源许可</string>
     <string name="licenses_attribution">汉字笔画数据来自 hanzi-writer-data v2.0.1（源自 Make Me a Hanzi），遵循 Arphic Public License。</string>

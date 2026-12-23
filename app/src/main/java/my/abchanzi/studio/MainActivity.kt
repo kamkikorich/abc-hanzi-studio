@@ -39,7 +39,6 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-            val ttsAvailability by viewModel.ttsAvailability.collectAsStateWithLifecycle()
 
             LaunchedEffect(uiState.languageChangedEvent) {
                 val newLang = uiState.languageChangedEvent
@@ -107,6 +106,16 @@ class MainActivity : ComponentActivity() {
                             starsEarned = route.starsEarned,
                             languageCode = uiState.progress.settings.languageCode,
                             hasNextItem = viewModel.hasNextAfter(route.item),
+                            canPlayWord = viewModel.audioPlayer.canPlayExampleWord(
+                                route.item,
+                                uiState.progress.settings.languageCode
+                            ) && uiState.progress.settings.soundEnabled,
+                            onPlayWord = {
+                                viewModel.audioPlayer.playExampleWord(
+                                    route.item,
+                                    uiState.progress.settings.languageCode
+                                )
+                            },
                             onRetry = { viewModel.openTracing(route.item) },
                             onNext = { viewModel.openNextOrMap(route.item) },
                             onMap = { viewModel.openCategory(route.item.category) }
@@ -114,7 +123,6 @@ class MainActivity : ComponentActivity() {
 
                         StudioRoute.Settings -> SettingsScreen(
                             settings = uiState.progress.settings,
-                            ttsAvailability = ttsAvailability,
                             onBack = viewModel::navigateHome,
                             onChangeLanguage = viewModel::changeLanguage,
                             onToggleSound = viewModel::setSoundEnabled,

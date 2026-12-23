@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import my.abchanzi.studio.audio.AndroidAudioPlayer
 import my.abchanzi.studio.audio.AudioPlayer
-import my.abchanzi.studio.audio.TtsAvailability
 import my.abchanzi.studio.data.model.AppProgress
 import my.abchanzi.studio.data.model.ScriptCategory
 import my.abchanzi.studio.data.model.TracingItem
@@ -45,8 +44,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _uiState = MutableStateFlow(StudioUiState())
     val uiState: StateFlow<StudioUiState> = _uiState.asStateFlow()
-
-    val ttsAvailability: StateFlow<TtsAvailability> = audioPlayer.ttsAvailability
 
     // Pre-warm all 84 items in memory once for 0ms transitions
     val allItems: List<TracingItem> by lazy { characterRepository.loadAll() }
@@ -110,6 +107,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun openCategory(category: ScriptCategory) {
+        audioPlayer.stopSpeech()
         _uiState.update { it.copy(route = StudioRoute.Map(category)) }
     }
 
@@ -137,10 +135,12 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun navigateHome() {
+        audioPlayer.stopSpeech()
         _uiState.update { it.copy(route = StudioRoute.Home) }
     }
 
     fun navigateBack() {
+        audioPlayer.stopSpeech()
         _uiState.update { current ->
             val target = when (val r = current.route) {
                 is StudioRoute.Map -> StudioRoute.Home

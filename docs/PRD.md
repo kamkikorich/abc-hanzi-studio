@@ -62,7 +62,7 @@ Untuk membezakan aplikasi ini daripada app surih biasa dan membuat kanak-kanak t
 - **Zarah bintang** apabila setiap strok selesai dan **letupan konfeti** pada Skrin Ganjaran.
 - **Audio pentatonik lembut meningkat** (`sfx_chime_1..5`) + **getaran haptik halus**; tiada bunyi "salah" atau flash merah yang kasar.
 - **Animasi bintang *spring bounce*** pada Skrin Ganjaran bersama emoji & contoh perkataan mengikut bahasa UI.
-- **Audio neural luar talian** (`.ogg` kecil dalam `res/raw/`) dengan *fallback* automatik kepada Android `TextToSpeech`.
+- **Audio neural luar talian** (`.ogg` kecil dalam `res/raw/`) tanpa fallback runtime; semua klip wajib terbundle.
 
 ---
 
@@ -203,7 +203,7 @@ Rentetan UI disimpan dalam `res/values/` (English), `res/values-ms/` dan `res/va
 
 **Bahasa sebutan**: huruf Latin ikut bahasa antara muka (`ms` atau `en`; dalam `zh-CN` guna `en`). Hanzi **sentiasa** disebut dalam `zh-CN`.
 
-**Audio** melalui antara muka `AudioPlayer`: mainkan `res/raw/<bahasa>_<id>.ogg` jika ada, jika tidak guna Android `TextToSpeech`. Id Hanzi ialah kod Unicode huruf kecil, contohnya `u4e00` (`zh_u4e00.ogg`).
+**Audio** melalui antara muka `AudioPlayer`: mainkan `res/raw/<bahasa>_<id>.ogg` yang terbundle. Id Hanzi ialah kod Unicode huruf kecil, contohnya `u4e00` (`zh_u4e00.ogg`). Fallback runtime Android `TextToSpeech` tidak digunakan; ujian unit mesti gagal jika mana-mana klip wajib tiada.
 
 ---
 
@@ -211,8 +211,8 @@ Rentetan UI disimpan dalam `res/values/` (English), `res/values-ms/` dan `res/va
 
 | Halangan | Tindakan |
 | :--- | :--- |
-| Tiada rakaman audio / `edge-tts` gagal | Guna Android `TextToSpeech` |
-| Suara TTS bahasa itu tiada | Lumpuhkan butang dengar, papar nota dalam Tetapan, app terus berjalan |
+| Klip audio gagal dijana / hilang | Jangan ship; baiki pipeline build-time atau kredensial. Ujian unit mesti gagal supaya regression ini tidak terlepas |
+| Peranti tidak dapat memainkan klip Ogg | Semak log `AbcHanziAudio`; butang dengar disembunyikan hanya jika resource runtime tidak wujud |
 | Tiada ilustrasi | Guna bentuk Compose dan emoji |
 | Tidak dapat muat turun data Hanzi | Siapkan enjin dengan ujian, tandakan T6 tersekat dalam `docs/STATUS.md` dan minta pemilik sediakan fail. Jangan reka data strok Cina |
 | Versi pustaka tidak serasi | Guna gabungan versi stabil yang disahkan dokumentasi rasmi |

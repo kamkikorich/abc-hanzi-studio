@@ -38,3 +38,16 @@
 ## Nota Jujur: Status Pengujian Runtime
 - **Emulator AVD `waju_api36` (Android 36, 1080×2400)** — **BERJAYA**: `app-debug.apk` dipasang dan dibuka secara visual di desktop KDE Wayland (`-gpu swiftshader_indirect`, `QT_QPA_PLATFORM=xcb`). Skrin Pilih Bahasa dan Skrin Surih (`a`, `b`) dipaparkan dengan kemas tanpa sebarang crash (`AndroidRuntime:E` kosong).
 - **Peranti Fizikal**: Tiada telefon Android disambung (`adb devices` kosong) semasa sesi ini. Semakan interaktif penuh (skrin 5" & 10", kelancaran 60fps, *airplane mode*, force-stop A8, restart locale A1, dan semakan manusia 52 huruf + 32 Hanzi) disenaraikan untuk pemilik dalam `docs/PRD.md` Seksyen 12.
+
+## Overhaul Audio Pasca-v1.0.0 (Dalam Proses)
+
+| Perkara | Status | Bukti / Nota |
+| :--- | :--- | :--- |
+| Diagnosis sumber bunyi sedia ada | SIAP | 87 klip suara + 6 SFX dalam `res/raw`; klip lama dijana `edge-tts` daripada huruf/glyph mentah; senyap hujung ~0.9–1.4s dan loudness tidak konsisten |
+| Pipeline build-time Google Cloud TTS | SIAP (Kod) / TERSEKAT (Kredensial) | `tools/generate_audio.py` + `tools/requirements-audio.txt` disediakan; `list-voices` berhenti dengan mesej tiada `GOOGLE_APPLICATION_CREDENTIALS`/env kredensial |
+| Manifest audio lengkap + sebutan BM | SIAP (Disahkan Pemilik) | `tools/audio_manifest.csv` mengandungi 137 baris: 52 klip huruf, 50 klip contoh perkataan Latin, 32 Hanzi SSML pinyin tone-number, 3 pujian. Cadangan BM diluluskan pemilik: `a=e`, `b=bi`, `c=si`, `d=di`, `e=i`, `f=ef`, `g=ji`, `h=ec`, `i=ai`, `j=je`, `k=ke`, `l=el`, `m=em`, `n=en`, `o=o`, `p=pi`, `q=kiu`, `r=ar`, `s=es`, `t=ti`, `u=yu`, `v=vi`, `w=dabliu`, `x=eks`, `y=wai`, `z=zet` |
+| Runtime audio offline tanpa TTS | SIAP (Kod & Build) | `./gradlew assembleDebug` → `BUILD SUCCESSFUL in 5s`; fallback `TextToSpeech` dan status TTS Settings dibuang; butang Dengar berhenti klip lama sebelum main klip baharu |
+| Audio contoh perkataan dalam UI | SIAP (Kod) / MENUNGGU FAIL AUDIO | Skrin Ganjaran kini ada butang Dengar untuk contoh perkataan Latin; disembunyikan automatik jika klip tidak wujud (contohnya BM q/x kosong dalam kandungan asal) |
+| Ujian kehadiran audio | SIAP (Mengesan Kegagalan Yang Dijangka) | `./gradlew testDebugUnitTest --continue`: 19/20 lulus, 1 gagal kerana 50 fail `ms_word_*`/`en_word_*` belum dijana — ini memang syarat baharu supaya ujian gagal jika fail audio tiada |
+| Alat semakan pendengaran | SIAP (Browser Disahkan) | `tools/review.html` dibuka melalui HTTP tempatan: 137 kad audio, penanda Lulus/Gagal berfungsi, output ID gagal betul; 50 klip contoh perkataan ditandakan belum wujud |
+| Penjanaan sampel suara `voices.list` | TERSEKAT | Menunggu pemilik menyediakan credential Google Cloud melalui environment variable, kemudian 3 sampel setiap bahasa akan dijana untuk dipilih |

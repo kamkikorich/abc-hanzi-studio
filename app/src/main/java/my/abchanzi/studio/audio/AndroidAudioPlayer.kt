@@ -4,36 +4,26 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.media.SoundPool
-import android.speech.tts.TextToSpeech
 import android.util.Log
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import my.abchanzi.studio.data.model.ScriptCategory
 import my.abchanzi.studio.data.model.TracingItem
 import my.abchanzi.studio.util.LocaleHelper
-import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Offline AudioPlayer implementing PRD Sections 8 & 9:
- * 1) Plays bundled res/raw/<lang>_<id>.ogg (Ogg Vorbis, normalized -1 dB) when present.
- * 2) Otherwise falls back cleanly to Android TextToSpeech.
- * 3) Tracks per-language TTS voice availability so UI can disable Listen & warn in Settings.
+ * Fully offline audio player. Speech always comes from bundled Ogg files in res/raw;
+ * there is intentionally no runtime speech-engine fallback.
  */
 class AndroidAudioPlayer(
     private val context: Context
-) : AudioPlayer, TextToSpeech.OnInitListener {
+) : AudioPlayer {
 
     private var soundEnabled: Boolean = true
-    private var tts: TextToSpeech? = null
     private var mediaPlayer: MediaPlayer? = null
     private val soundPool: SoundPool
     private val chimeSoundIds: List<Int>
     private val winSoundId: Int
-    private val loadedSoundIds = mutableSetOf<Int>()
-
-    private val _ttsAvailability = MutableStateFlow(TtsAvailability())
-    override val ttsAvailability: StateFlow<TtsAvailability> = _ttsAvailability.asStateFlow()
+    private val loadedSoundIds = ConcurrentHashMap.newKeySet<Int>()
 
     init {
         val sfxAttrs = AudioAttributes.Builder()
@@ -59,49 +49,12 @@ class AndroidAudioPlayer(
         }
         val winRes = rawResId("sfx_win")
         winSoundId = if (winRes != 0) soundPool.load(context, winRes, 1) else 0
-
-        tts = try {
-            TextToSpeech(context.applicationContext, this)
-        } catch (e: Exception) {
-            Log.w(TAG, "TTS init failed", e)
-            _ttsAvailability.value = TtsAvailability(
-                msAvailable = false,
-                enAvailable = false,
-                zhAvailable = false,
-                initialized = true
-            )
-            null
-        }
-    }
-
-    override fun onInit(status: Int) {
-        val engine = tts ?: return
-        if (status != TextToSpeech.SUCCESS) {
-            _ttsAvailability.value = TtsAvailability(
-                msAvailable = false,
-                enAvailable = false,
-                zhAvailable = false,
-                initialized = true
-            )
-            return
-        }
-        fun check(locale: Locale): Boolean {
-            val res = engine.isLanguageAvailable(locale)
-            return res != TextToSpeech.LANG_MISSING_DATA && res != TextToSpeech.LANG_NOT_SUPPORTED
-        }
-        _ttsAvailability.value = TtsAvailability(
-            msAvailable = check(Locale.forLanguageTag("ms-MY")),
-            enAvailable = check(Locale.ENGLISH),
-            zhAvailable = check(Locale.SIMPLIFIED_CHINESE),
-            initialized = true
-        )
     }
 
     override fun setSoundEnabled(enabled: Boolean) {
         soundEnabled = enabled
         if (!enabled) {
-            stopMediaPlayer()
-            tts?.stop()
+            stopSpeech()
         }
     }
 
@@ -122,32 +75,40 @@ class AndroidAudioPlayer(
     private fun rawResId(name: String): Int =
         context.resources.getIdentifier(name, "raw", context.packageName)
 
-    override fun canListen(item: TracingItem, uiLanguage: String): Boolean {
+    private fun itemRawName(item: TracingItem, uiLanguage: String): String {
         val lang = pronunciationLanguage(item, uiLanguage)
-        val rawName = "${rawPrefix(lang)}_${item.pronunciationKey}"
-        if (rawResId(rawName) != 0) return true
-        return _ttsAvailability.value.isAvailableFor(lang)
+        return "${rawPrefix(lang)}_${item.pronunciationKey}"
+    }
+
+    private fun exampleWordRawName(item: TracingItem, uiLanguage: String): String? {
+        if (item.category == ScriptCategory.HANZI) return null
+        val prefix = if (LocaleHelper.normalize(uiLanguage) == LocaleHelper.LANG_MS) "ms" else "en"
+        return "${prefix}_word_${item.glyph.lowercase()}"
+    }
+
+    override fun canListen(item: TracingItem, uiLanguage: String): Boolean =
+        rawResId(itemRawName(item, uiLanguage)) != 0
+
+    override fun canPlayExampleWord(item: TracingItem, uiLanguage: String): Boolean {
+        val rawName = exampleWordRawName(item, uiLanguage) ?: return false
+        return rawResId(rawName) != 0
     }
 
     override fun playItemPronunciation(item: TracingItem, uiLanguage: String) {
         if (!soundEnabled) return
-        val lang = pronunciationLanguage(item, uiLanguage)
-        val rawName = "${rawPrefix(lang)}_${item.pronunciationKey}"
-        if (playRawIfExists(rawName)) return
-        speakWithTts(item.glyph, lang)
+        playSpeechRawIfExists(itemRawName(item, uiLanguage))
+    }
+
+    override fun playExampleWord(item: TracingItem, uiLanguage: String) {
+        if (!soundEnabled) return
+        val rawName = exampleWordRawName(item, uiLanguage) ?: return
+        playSpeechRawIfExists(rawName)
     }
 
     override fun playPraise(uiLanguage: String) {
         if (!soundEnabled) return
         val lang = LocaleHelper.normalize(uiLanguage)
-        val rawName = "${rawPrefix(lang)}_great"
-        if (playRawIfExists(rawName)) return
-        val praiseText = when (lang) {
-            LocaleHelper.LANG_MS -> "Syabas!"
-            LocaleHelper.LANG_ZH_CN -> "\u771f\u68d2\uff01"
-            else -> "Great job!"
-        }
-        speakWithTts(praiseText, lang)
+        playSpeechRawIfExists("${rawPrefix(lang)}_great")
     }
 
     override fun playStrokeChime(strokeIndex: Int) {
@@ -165,11 +126,14 @@ class AndroidAudioPlayer(
         }
     }
 
-    private fun playRawIfExists(name: String): Boolean {
+    private fun playSpeechRawIfExists(name: String): Boolean {
+        stopSpeech()
         val resId = rawResId(name)
-        if (resId == 0) return false
+        if (resId == 0) {
+            Log.w(TAG, "Missing bundled speech resource: $name")
+            return false
+        }
         return try {
-            stopMediaPlayer()
             val speechAttrs = AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
@@ -180,7 +144,6 @@ class AndroidAudioPlayer(
                 context.resources.openRawResourceFd(resId).use { afd ->
                     setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
                 }
-                prepare()
                 setOnCompletionListener { player ->
                     player.release()
                     if (mediaPlayer === player) mediaPlayer = null
@@ -191,25 +154,18 @@ class AndroidAudioPlayer(
                     if (mediaPlayer === player) mediaPlayer = null
                     true
                 }
+                prepare()
             }
             mediaPlayer = mp
             mp.start()
             true
         } catch (e: Exception) {
-            Log.w(TAG, "Failed playing raw audio $name", e)
+            Log.w(TAG, "Failed playing bundled speech resource $name", e)
             false
         }
     }
 
-    private fun speakWithTts(text: String, languageCode: String) {
-        val engine = tts ?: return
-        if (!_ttsAvailability.value.isAvailableFor(languageCode)) return
-        engine.language = LocaleHelper.toLocale(languageCode)
-        engine.setSpeechRate(0.88f)
-        engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "studio_${System.currentTimeMillis()}")
-    }
-
-    private fun stopMediaPlayer() {
+    override fun stopSpeech() {
         mediaPlayer?.let {
             runCatching {
                 if (it.isPlaying) it.stop()
@@ -220,11 +176,9 @@ class AndroidAudioPlayer(
     }
 
     override fun release() {
-        stopMediaPlayer()
+        stopSpeech()
         soundPool.release()
         loadedSoundIds.clear()
-        tts?.shutdown()
-        tts = null
     }
 
     companion object {

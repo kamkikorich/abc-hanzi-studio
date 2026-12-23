@@ -19,7 +19,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Description
-import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalIconButton
@@ -43,7 +42,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import my.abchanzi.studio.BuildConfig
 import my.abchanzi.studio.R
-import my.abchanzi.studio.audio.TtsAvailability
 import my.abchanzi.studio.data.model.UserSettings
 import my.abchanzi.studio.tracing.Difficulty
 import my.abchanzi.studio.ui.theme.BerryPurple
@@ -63,7 +61,6 @@ import my.abchanzi.studio.util.LocaleHelper
 @Composable
 fun SettingsScreen(
     settings: UserSettings,
-    ttsAvailability: TtsAvailability,
     onBack: () -> Unit,
     onChangeLanguage: (String) -> Unit,
     onToggleSound: (Boolean) -> Unit,
@@ -75,9 +72,6 @@ fun SettingsScreen(
 ) {
     var showResetDialog by remember { mutableStateOf(false) }
     var resetDoneNotice by remember { mutableStateOf(false) }
-
-    val anyTtsMissing = ttsAvailability.initialized &&
-        (!ttsAvailability.msAvailable || !ttsAvailability.enAvailable || !ttsAvailability.zhAvailable)
 
     Column(
         modifier = modifier
@@ -148,7 +142,7 @@ fun SettingsScreen(
             }
         }
 
-        // Sound & TTS notice
+        // Sound toggle
         SettingsCard(title = stringResource(R.string.settings_sound)) {
             Row(
                 modifier = Modifier
@@ -168,23 +162,6 @@ fun SettingsScreen(
                     checked = settings.soundEnabled,
                     onCheckedChange = onToggleSound
                 )
-            }
-            if (anyTtsMissing) {
-                Spacer(modifier = Modifier.height(6.dp))
-                Row(verticalAlignment = Alignment.Top) {
-                    Icon(
-                        imageVector = Icons.Rounded.Info,
-                        contentDescription = null,
-                        tint = CoralWarm,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.settings_tts_missing),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = InkMuted
-                    )
-                }
             }
         }
 

@@ -1,0 +1,138 @@
+id,bahasa,teks_paparan,teks_sebutan,pinyin
+ms_a,ms-MY,A a,e,
+ms_b,ms-MY,B b,bi,
+ms_c,ms-MY,C c,si,
+ms_d,ms-MY,D d,di,
+ms_e,ms-MY,E e,i,
+ms_f,ms-MY,F f,ef,
+ms_g,ms-MY,G g,ji,
+ms_h,ms-MY,H h,ec,
+ms_i,ms-MY,I i,ai,
+ms_j,ms-MY,J j,je,
+ms_k,ms-MY,K k,ke,
+ms_l,ms-MY,L l,el,
+ms_m,ms-MY,M m,em,
+ms_n,ms-MY,N n,en,
+ms_o,ms-MY,O o,o,
+ms_p,ms-MY,P p,pi,
+ms_q,ms-MY,Q q,kiu,
+ms_r,ms-MY,R r,ar,
+ms_s,ms-MY,S s,es,
+ms_t,ms-MY,T t,ti,
+ms_u,ms-MY,U u,yu,
+ms_v,ms-MY,V v,vi,
+ms_w,ms-MY,W w,dabliu,
+ms_x,ms-MY,X x,eks,
+ms_y,ms-MY,Y y,wai,
+ms_z,ms-MY,Z z,zet,
+en_a,en-US,A a,"<speak><say-as interpret-as=""verbatim"">A</say-as></speak>",
+en_b,en-US,B b,"<speak><say-as interpret-as=""verbatim"">B</say-as></speak>",
+en_c,en-US,C c,"<speak><say-as interpret-as=""verbatim"">C</say-as></speak>",
+en_d,en-US,D d,"<speak><say-as interpret-as=""verbatim"">D</say-as></speak>",
+en_e,en-US,E e,"<speak><say-as interpret-as=""verbatim"">E</say-as></speak>",
+en_f,en-US,F f,"<speak><say-as interpret-as=""verbatim"">F</say-as></speak>",
+en_g,en-US,G g,"<speak><say-as interpret-as=""verbatim"">G</say-as></speak>",
+en_h,en-US,H h,"<speak><say-as interpret-as=""verbatim"">H</say-as></speak>",
+en_i,en-US,I i,"<speak><say-as interpret-as=""verbatim"">I</say-as></speak>",
+en_j,en-US,J j,"<speak><say-as interpret-as=""verbatim"">J</say-as></speak>",
+en_k,en-US,K k,"<speak><say-as interpret-as=""verbatim"">K</say-as></speak>",
+en_l,en-US,L l,"<speak><say-as interpret-as=""verbatim"">L</say-as></speak>",
+en_m,en-US,M m,"<speak><say-as interpret-as=""verbatim"">M</say-as></speak>",
+en_n,en-US,N n,"<speak><say-as interpret-as=""verbatim"">N</say-as></speak>",
+en_o,en-US,O o,"<speak><say-as interpret-as=""verbatim"">O</say-as></speak>",
+en_p,en-US,P p,"<speak><say-as interpret-as=""verbatim"">P</say-as></speak>",
+en_q,en-US,Q q,"<speak><say-as interpret-as=""verbatim"">Q</say-as></speak>",
+en_r,en-US,R r,"<speak><say-as interpret-as=""verbatim"">R</say-as></speak>",
+en_s,en-US,S s,"<speak><say-as interpret-as=""verbatim"">S</say-as></speak>",
+en_t,en-US,T t,"<speak><say-as interpret-as=""verbatim"">T</say-as></speak>",
+en_u,en-US,U u,"<speak><say-as interpret-as=""verbatim"">U</say-as></speak>",
+en_v,en-US,V v,"<speak><say-as interpret-as=""verbatim"">V</say-as></speak>",
+en_w,en-US,W w,"<speak><say-as interpret-as=""verbatim"">W</say-as></speak>",
+en_x,en-US,X x,"<speak><say-as interpret-as=""verbatim"">X</say-as></speak>",
+en_y,en-US,Y y,"<speak><say-as interpret-as=""verbatim"">Y</say-as></speak>",
+en_z,en-US,Z z,"<speak><say-as interpret-as=""verbatim"">Z</say-as></speak>",
+ms_word_a,ms-MY,ayam,ayam,
+ms_word_b,ms-MY,bola,bola,
+ms_word_c,ms-MY,cawan,cawan,
+ms_word_d,ms-MY,daun,daun,
+ms_word_e,ms-MY,epal,epal,
+ms_word_f,ms-MY,feri,feri,
+ms_word_g,ms-MY,gajah,gajah,
+ms_word_h,ms-MY,harimau,harimau,
+ms_word_i,ms-MY,ikan,ikan,
+ms_word_j,ms-MY,jagung,jagung,
+ms_word_k,ms-MY,kucing,kucing,
+ms_word_l,ms-MY,lebah,lebah,
+ms_word_m,ms-MY,monyet,monyet,
+ms_word_n,ms-MY,nanas,nanas,
+ms_word_o,ms-MY,oren,oren,
+ms_word_p,ms-MY,pisang,pisang,
+ms_word_r,ms-MY,roket,roket,
+ms_word_s,ms-MY,sotong,sotong,
+ms_word_t,ms-MY,topi,topi,
+ms_word_u,ms-MY,ular,ular,
+ms_word_v,ms-MY,van,van,
+ms_word_w,ms-MY,wau,wau,
+ms_word_y,ms-MY,yoyo,yoyo,
+ms_word_z,ms-MY,zirafah,zirafah,
+en_word_a,en-US,apple,apple,
+en_word_b,en-US,ball,ball,
+en_word_c,en-US,cat,cat,
+en_word_d,en-US,duck,duck,
+en_word_e,en-US,elephant,elephant,
+en_word_f,en-US,fish,fish,
+en_word_g,en-US,grape,grape,
+en_word_h,en-US,house,house,
+en_word_i,en-US,ice cream,ice cream,
+en_word_j,en-US,juice,juice,
+en_word_k,en-US,kite,kite,
+en_word_l,en-US,lion,lion,
+en_word_m,en-US,moon,moon,
+en_word_n,en-US,nest,nest,
+en_word_o,en-US,orange,orange,
+en_word_p,en-US,panda,panda,
+en_word_q,en-US,queen,queen,
+en_word_r,en-US,rabbit,rabbit,
+en_word_s,en-US,sun,sun,
+en_word_t,en-US,tree,tree,
+en_word_u,en-US,umbrella,umbrella,
+en_word_v,en-US,van,van,
+en_word_w,en-US,whale,whale,
+en_word_x,en-US,xylophone,xylophone,
+en_word_y,en-US,yoyo,yoyo,
+en_word_z,en-US,zebra,zebra,
+zh_u4e00,cmn-CN,一,"<speak><phoneme alphabet=""pinyin"" ph=""yi1"">一</phoneme></speak>",yi1
+zh_u4e8c,cmn-CN,二,"<speak><phoneme alphabet=""pinyin"" ph=""er4"">二</phoneme></speak>",er4
+zh_u4e09,cmn-CN,三,"<speak><phoneme alphabet=""pinyin"" ph=""san1"">三</phoneme></speak>",san1
+zh_u56db,cmn-CN,四,"<speak><phoneme alphabet=""pinyin"" ph=""si4"">四</phoneme></speak>",si4
+zh_u4e94,cmn-CN,五,"<speak><phoneme alphabet=""pinyin"" ph=""wu3"">五</phoneme></speak>",wu3
+zh_u516d,cmn-CN,六,"<speak><phoneme alphabet=""pinyin"" ph=""liu4"">六</phoneme></speak>",liu4
+zh_u4e03,cmn-CN,七,"<speak><phoneme alphabet=""pinyin"" ph=""qi1"">七</phoneme></speak>",qi1
+zh_u516b,cmn-CN,八,"<speak><phoneme alphabet=""pinyin"" ph=""ba1"">八</phoneme></speak>",ba1
+zh_u4e5d,cmn-CN,九,"<speak><phoneme alphabet=""pinyin"" ph=""jiu3"">九</phoneme></speak>",jiu3
+zh_u5341,cmn-CN,十,"<speak><phoneme alphabet=""pinyin"" ph=""shi2"">十</phoneme></speak>",shi2
+zh_u4eba,cmn-CN,人,"<speak><phoneme alphabet=""pinyin"" ph=""ren2"">人</phoneme></speak>",ren2
+zh_u53e3,cmn-CN,口,"<speak><phoneme alphabet=""pinyin"" ph=""kou3"">口</phoneme></speak>",kou3
+zh_u624b,cmn-CN,手,"<speak><phoneme alphabet=""pinyin"" ph=""shou3"">手</phoneme></speak>",shou3
+zh_u76ee,cmn-CN,目,"<speak><phoneme alphabet=""pinyin"" ph=""mu4"">目</phoneme></speak>",mu4
+zh_u8033,cmn-CN,耳,"<speak><phoneme alphabet=""pinyin"" ph=""er3"">耳</phoneme></speak>",er3
+zh_u5927,cmn-CN,大,"<speak><phoneme alphabet=""pinyin"" ph=""da4"">大</phoneme></speak>",da4
+zh_u5c0f,cmn-CN,小,"<speak><phoneme alphabet=""pinyin"" ph=""xiao3"">小</phoneme></speak>",xiao3
+zh_u4e0a,cmn-CN,上,"<speak><phoneme alphabet=""pinyin"" ph=""shang4"">上</phoneme></speak>",shang4
+zh_u4e0b,cmn-CN,下,"<speak><phoneme alphabet=""pinyin"" ph=""xia4"">下</phoneme></speak>",xia4
+zh_u65e5,cmn-CN,日,"<speak><phoneme alphabet=""pinyin"" ph=""ri4"">日</phoneme></speak>",ri4
+zh_u6708,cmn-CN,月,"<speak><phoneme alphabet=""pinyin"" ph=""yue4"">月</phoneme></speak>",yue4
+zh_u5c71,cmn-CN,山,"<speak><phoneme alphabet=""pinyin"" ph=""shan1"">山</phoneme></speak>",shan1
+zh_u6c34,cmn-CN,水,"<speak><phoneme alphabet=""pinyin"" ph=""shui3"">水</phoneme></speak>",shui3
+zh_u706b,cmn-CN,火,"<speak><phoneme alphabet=""pinyin"" ph=""huo3"">火</phoneme></speak>",huo3
+zh_u6728,cmn-CN,木,"<speak><phoneme alphabet=""pinyin"" ph=""mu4"">木</phoneme></speak>",mu4
+zh_u571f,cmn-CN,土,"<speak><phoneme alphabet=""pinyin"" ph=""tu3"">土</phoneme></speak>",tu3
+zh_u7238,cmn-CN,爸,"<speak><phoneme alphabet=""pinyin"" ph=""ba4"">爸</phoneme></speak>",ba4
+zh_u5988,cmn-CN,妈,"<speak><phoneme alphabet=""pinyin"" ph=""ma1"">妈</phoneme></speak>",ma1
+zh_u725b,cmn-CN,牛,"<speak><phoneme alphabet=""pinyin"" ph=""niu2"">牛</phoneme></speak>",niu2
+zh_u7f8a,cmn-CN,羊,"<speak><phoneme alphabet=""pinyin"" ph=""yang2"">羊</phoneme></speak>",yang2
+zh_u9a6c,cmn-CN,马,"<speak><phoneme alphabet=""pinyin"" ph=""ma3"">马</phoneme></speak>",ma3
+zh_u9c7c,cmn-CN,鱼,"<speak><phoneme alphabet=""pinyin"" ph=""yu2"">鱼</phoneme></speak>",yu2
+ms_great,ms-MY,Syabas! Pandainya!,Syabas! Pandainya!,
+en_great,en-US,Great job!,Great job!,
+zh_great,cmn-CN,真棒！,真棒！,

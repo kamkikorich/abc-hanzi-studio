@@ -59,13 +59,6 @@ data class TracingItem(
     val theme: String = "",
     val emoji: String = ""
 ) {
-    val audioId: String
-        get() = when (category) {
-            ScriptCategory.HANZI -> id.lowercase()
-            ScriptCategory.LOWER -> "lower_${glyph.lowercase()}"
-            ScriptCategory.UPPER -> "upper_${glyph.lowercase()}"
-        }
-
     val pronunciationKey: String
         get() = when (category) {
             ScriptCategory.HANZI -> id.lowercase() // e.g. u4e00

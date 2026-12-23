@@ -47,7 +47,6 @@
     <string name="settings_reset_done">Progress reset.</string>
     <string name="settings_licenses">Licenses</string>
     <string name="settings_debug_preview">Stroke Preview (Debug)</string>
-    <string name="settings_tts_missing">Some Text-to-Speech voices are not installed on this device. Bundled audio will be used when available, otherwise Listen may be disabled for that language.</string>
 
     <string name="licenses_title">Open Source Licenses</string>
     <string name="licenses_attribution">Hanzi stroke data is from hanzi-writer-data v2.0.1 (sourced from Make Me a Hanzi) under the Arphic Public License.</string>

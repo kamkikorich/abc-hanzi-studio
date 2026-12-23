@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -76,6 +77,8 @@ fun RewardScreen(
     starsEarned: Int,
     languageCode: String,
     hasNextItem: Boolean,
+    canPlayWord: Boolean,
+    onPlayWord: () -> Unit,
     onRetry: () -> Unit,
     onNext: () -> Unit,
     onMap: () -> Unit,
@@ -233,6 +236,37 @@ fun RewardScreen(
                                     text = wordText,
                                     style = MaterialTheme.typography.headlineMedium,
                                     color = InkDark
+                                )
+                            }
+                        }
+                    }
+                    if (canPlayWord) {
+                        Spacer(modifier = Modifier.height(14.dp))
+                        Surface(
+                            onClick = onPlayWord,
+                            shape = RoundedCornerShape(22.dp),
+                            color = SkyBlueSoft,
+                            modifier = Modifier
+                                .widthIn(min = 180.dp)
+                                .height(TouchTargetMin)
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center,
+                                modifier = Modifier.padding(horizontal = 18.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+                                    contentDescription = null,
+                                    tint = SkyBlueDark,
+                                    modifier = Modifier.size(26.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = stringResource(R.string.listen),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = SkyBlueDark,
+                                    fontWeight = FontWeight.ExtraBold
                                 )
                             }
                         }

@@ -47,7 +47,6 @@
     <string name="settings_reset_done">Kemajuan diset semula.</string>
     <string name="settings_licenses">Lesen</string>
     <string name="settings_debug_preview">Pratonton Strok (Debug)</string>
-    <string name="settings_tts_missing">Sesetengah suara Text-to-Speech tiada pada peranti ini. Audio terbina akan digunakan jika ada, jika tidak butang Dengar akan dilumpuhkan untuk bahasa tersebut.</string>
 
     <string name="licenses_title">Lesen Sumber Terbuka</string>
     <string name="licenses_attribution">Data strok Hanzi diperoleh daripada hanzi-writer-data v2.0.1 (daripada Make Me a Hanzi) di bawah Arphic Public License.</string>

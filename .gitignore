@@ -11,3 +11,14 @@ keystore.properties
 *.log
 tools/__pycache__/
 tools/node_modules/
+tools/.venv-audio/
+tools/audio_samples/
+tools/audio_work/
+tools/review_results.json
+tools/voices_list.json
+**/*credentials*.json
+**/*service-account*.json
+# artifak audio semakan — derivatif video rujukan & probe MiniMax (tidak dimuatkan ke repo)
+tools/review_round1/*.mp3
+tools/review_round1/*.ogg
+tools/review_round1/ref_segs/
