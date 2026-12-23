@@ -1,0 +1,41 @@
+{
+ "name": "zh_hanzi_1",
+ "text": "一. 二. 三. 四. 五. 六. 七. 八. 九. 十. 人. 口. 手. 目. 耳. 大.",
+ "style": "A young female teacher with a bright, crisp, crystal-clear voice. Sharp precise consonants, clean vowels, articulate and distinctly audible even at low volume. Warm encouraging tone for young children learning to read. Steady measured pace, never rushed, never breathy or muddy. High clarity treble presence, studio-clean quality. Pronounce everything in standard Mandarin Chinese (Putonghua) with correct tones. Read each item separately and distinctly, with a clear pause of about one second between items. Do not read any punctuation aloud.",
+ "items_ids": [
+  "zh_u4e00",
+  "zh_u4e8c",
+  "zh_u4e09",
+  "zh_u56db",
+  "zh_u4e94",
+  "zh_u516d",
+  "zh_u4e03",
+  "zh_u516b",
+  "zh_u4e5d",
+  "zh_u5341",
+  "zh_u4eba",
+  "zh_u53e3",
+  "zh_u624b",
+  "zh_u76ee",
+  "zh_u8033",
+  "zh_u5927"
+ ],
+ "items_text": [
+  "一",
+  "二",
+  "三",
+  "四",
+  "五",
+  "六",
+  "七",
+  "八",
+  "九",
+  "十",
+  "人",
+  "口",
+  "手",
+  "目",
+  "耳",
+  "大"
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "name": "zh_hanzi_2",
+ "text": "小. 上. 下. 日. 月. 山. 水. 火. 木. 土. 爸. 妈. 牛. 羊. 马. 鱼.",
+ "style": "A young female teacher with a bright, crisp, crystal-clear voice. Sharp precise consonants, clean vowels, articulate and distinctly audible even at low volume. Warm encouraging tone for young children learning to read. Steady measured pace, never rushed, never breathy or muddy. High clarity treble presence, studio-clean quality. Pronounce everything in standard Mandarin Chinese (Putonghua) with correct tones. Read each item separately and distinctly, with a clear pause of about one second between items. Do not read any punctuation aloud.",
+ "items_ids": [
+  "zh_u5c0f",
+  "zh_u4e0a",
+  "zh_u4e0b",
+  "zh_u65e5",
+  "zh_u6708",
+  "zh_u5c71",
+  "zh_u6c34",
+  "zh_u706b",
+  "zh_u6728",
+  "zh_u571f",
+  "zh_u7238",
+  "zh_u5988",
+  "zh_u725b",
+  "zh_u7f8a",
+  "zh_u9a6c",
+  "zh_u9c7c"
+ ],
+ "items_text": [
+  "小",
+  "上",
+  "下",
+  "日",
+  "月",
+  "山",
+  "水",
+  "火",
+  "木",
+  "土",
+  "爸",
+  "妈",
+  "牛",
+  "羊",
+  "马",
+  "鱼"
+ ]
+}

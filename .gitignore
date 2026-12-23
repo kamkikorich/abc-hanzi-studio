@@ -22,3 +22,16 @@ tools/voices_list.json
 tools/review_round1/*.mp3
 tools/review_round1/*.ogg
 tools/review_round1/ref_segs/
+# artifak kerja Gemini TTS — wav mentah, segmen & cache semakan (dijana semula bila-bila masa)
+tools/gemini_work/
+tools/gemini_pipeline/out/
+tools/review_round2/gemini_segs/
+tools/review_round2/ref_segs/
+tools/minimax_pipeline/__pycache__/
+tools/gemini_pipeline/__pycache__/
+tools/gemini_pipeline/probe_test.wav
+# audio semakan pusingan 3 — derivatif rakaman manusia/TTS pihak ketiga (hanya tempatan)
+tools/review_round3/gemini/
+tools/review_round3/edge/
+tools/review_round3/cmn/
+tools/review_round3/yt/

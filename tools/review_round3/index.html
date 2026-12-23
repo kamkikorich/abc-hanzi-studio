@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Semakan Pusingan 3 — Validasi 3 Bahasa (Gemini Cikgu Jelas 1)</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;max-width:1200px;margin:0 auto;padding:20px}
+h1{font-size:1.35rem}
+h2.sect{margin:26px 0 10px;font-size:1.1rem;color:#7dd3fc;border-top:1px solid #334155;padding-top:18px}
+.info{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px 16px;margin-bottom:14px;line-height:1.65;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px}
+.card h3{margin:0 0 6px;font-size:1.35rem;display:inline-block}
+.badge{float:right;font-size:.72rem;padding:2px 8px;border-radius:99px;background:#334155;max-width:65%}
+.row{margin:6px 0}
+.row label{font-size:.72rem;color:#94a3b8;display:block;margin-bottom:1px}
+audio{width:100%;height:30px}
+.verdict{margin-top:8px;display:flex;gap:8px}
+button{flex:1;padding:7px;border:none;border-radius:6px;font-weight:700;cursor:pointer;font-size:.85rem}
+.pass{background:#14532d;color:#bbf7d0}.pass.sel{background:#16a34a;color:#fff}
+.fail{background:#7f1d1d;color:#fecaca}.fail.sel{background:#dc2626;color:#fff}
+#summary{position:sticky;top:0;background:#0f172add;padding:10px 0;z-index:5;border-bottom:1px solid #334155;backdrop-filter:blur(4px)}
+#failsOut{font-family:monospace;font-size:.8rem;color:#fca5a5;word-break:break-all}
+a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<h1>Semakan Pusingan 3 — Validasi suara "Cikgu Jelas 1" (Gemini 3.8 Flash TTS)</h1>
+<div class="info">
+<b>Arahan:</b> Untuk setiap item dengar <b>Gemini</b> dahulu, kemudian bandingkan dengan rujukan.
+Tandakan <b style="color:#4ade80">LULUS</b> jika sebutan Gemini betul, <b style="color:#f87171">GAGAL</b> jika salah/tak jelas/pelik.<br>
+<b>Rujukan:</b> BM = video YouTube pilihan Walter (grid kasar) + suara Edge ms-MY Microsoft;
+English = Edge en-US; Hanzi = <b>rakaman manusia sebenar</b> (projek audio-cmn, CC-BY-SA, hanya untuk semakan — bukan untuk diship) + Edge zh-CN.<br>
+<b>Nota Hanzi:</b> yang penting bunyi sukukata DAN nada (contoh yi1 nada tinggi rata, er4 nada jatuh) — bandingkan kontur bunyi Gemini dengan rakaman manusia.
+</div>
+<div id="summary"><b>Markah:</b> <span id="score">0 / 0</span> dinilai — <b>Gagal:</b> <span id="failsOut">-</span></div>
+<div id="root"></div>
+<script>
+const state = {};
+function srcs(it) {
+  let h = '';
+  h += `<div class="row"><label>Gemini Cikgu Jelas 1</label><audio controls preload="none" src="gemini/${it.id}.ogg"></audio></div>`;
+  if (it.cmn) h += `<div class="row"><label>Rakaman manusia (audio-cmn)</label><audio controls preload="none" src="cmn/${it.id}.ogg"></audio></div>`;
+  if (it.yt) h += `<div class="row"><label>Rujukan YouTube (grid kasar)</label><audio controls preload="none" src="yt/${it.id}.ogg"></audio></div>`;
+  if (it.edge) h += `<div class="row"><label>Edge TTS rujukan</label><audio controls preload="none" src="edge/${it.id}.ogg"></audio></div>`;
+  return h;
+}
+fetch('data.json').then(r=>r.json()).then(sections=>{
+  const root = document.getElementById('root');
+  let total = 0;
+  for (const s of sections) {
+    total += s.items.length;
+    const h2 = document.createElement('h2'); h2.className='sect'; h2.textContent = s.title;
+    root.appendChild(h2);
+    const grid = document.createElement('div'); grid.className='grid';
+    for (const it of s.items) {
+      const card = document.createElement('div');
+      card.className='card';
+      card.innerHTML = `
+        <span class="badge">${it.sub}</span>
+        <h3>${it.label}</h3>
+        ${srcs(it)}
+        <div class="verdict">
+          <button class="pass" data-l="${it.id}" data-v="pass">LULUS</button>
+          <button class="fail" data-l="${it.id}" data-v="fail">GAGAL</button>
+        </div>`;
+      grid.appendChild(card);
+    }
+    root.appendChild(grid);
+  }
+  document.getElementById('score').textContent = `0 / ${total}`;
+  window.__total = total;
+});
+function refresh() {
+  const fails = Object.keys(state).filter(l => state[l] === 'fail');
+  const passes = Object.keys(state).filter(l => state[l] === 'pass').length;
+  document.getElementById('score').textContent = passes + ' lulus, ' + fails.length + ' gagal / ' + (window.__total||'?');
+  document.getElementById('failsOut').textContent = fails.length ? fails.join(',') : '-';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || !b.dataset.l) return;
+  state[b.dataset.l] = b.dataset.v;
+  const card = b.closest('.card');
+  card.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b));
+  refresh();
+});
+</script>
+</body>
+</html>
