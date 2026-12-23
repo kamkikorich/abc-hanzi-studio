@@ -17,6 +17,7 @@
 | T7 | Pintu ibu bapa & skrin Tetapan | SIAP | `ParentGateLogicTest`: 2/2 lulus | Tahan 3s + soalan tambah |
 | T8 | Ujian penuh, lint, responsif 5" & 10" | SIAP (Build & Lint) / BELUM DISAHKAN (Peranti) | `./gradlew testDebugUnitTest lintDebug assembleDebug` → `BUILD SUCCESSFUL in 45s` (17/17 lulus, 0 error Lint) | 122 Lint warning / 3 hint tiada error; semakan skrin 5" & 10" di emulator/peranti belum dijalankan |
 | T9 | AAB & APK release bertandatangan, audit manifest (A12) & `README.md` | SIAP (Emulator R8 Disahkan) | `app-release.apk` (2.7 MB, V2 verified) & `app-release.aab` (4.2 MB), **93/93 `.ogg`**, **33/33 Hanzi JSON**, sifar `INTERNET` | R8 smoke test lulus di `waju_api36` (Pilih Bahasa BM → `abc` → `a`, `c2.android.vorbis.decoder` aktif, sifar crash) |
+| T9b | Release v1.0.1 pembetulan audio | SIAP | 137 klip speech baharu (Gemini TTS) menggantikan 93 klip lama; `versionCode 2`, `versionName 1.0.1`; APK/AAB signed + SHA256SUMS |
 
 ## Matriks Kriteria Penerimaan (A1–A12)
 
@@ -44,7 +45,7 @@
 | Perkara | Status | Bukti / Nota |
 | :--- | :--- | :--- |
 | Diagnosis sumber bunyi sedia ada | SIAP | 87 klip suara + 6 SFX dalam `res/raw`; klip lama dijana `edge-tts` daripada huruf/glyph mentah; senyap hujung ~0.9–1.4s dan loudness tidak konsisten |
-| Pipeline build-time Google Cloud TTS | SIAP (Kod) / TERSEKAT (Kredensial) | `tools/generate_audio.py` + `tools/requirements-audio.txt` disediakan; `list-voices` berhenti dengan mesej tiada `GOOGLE_APPLICATION_CREDENTIALS`/env kredensial |
+| Pipeline build-time Gemini 3.8 Flash TTS | SIAP (Dijana & Disahkan Ujian) | `tools/gemini_pipeline/` — 9 batch dijana melalui API `interactions` (suara tersuai "Cikgu Jelas 1", `voice_brprlaub968z`), split senyap automatik padanan tepat 26/26/24/26/16/16, trim+normalize loudnorm -18 LUFS, 137/137 klip `.ogg` dalam `res/raw` |
 | Manifest audio lengkap + sebutan BM | SIAP (Disahkan Pemilik) | `tools/audio_manifest.csv` mengandungi 137 baris: 52 klip huruf, 50 klip contoh perkataan Latin, 32 Hanzi SSML pinyin tone-number, 3 pujian. Cadangan BM diluluskan pemilik: `a=e`, `b=bi`, `c=si`, `d=di`, `e=i`, `f=ef`, `g=ji`, `h=ec`, `i=ai`, `j=je`, `k=ke`, `l=el`, `m=em`, `n=en`, `o=o`, `p=pi`, `q=kiu`, `r=ar`, `s=es`, `t=ti`, `u=yu`, `v=vi`, `w=dabliu`, `x=eks`, `y=wai`, `z=zet` |
 | Runtime audio offline tanpa TTS | SIAP (Kod & Build) | `./gradlew assembleDebug` → `BUILD SUCCESSFUL in 5s`; fallback `TextToSpeech` dan status TTS Settings dibuang; butang Dengar berhenti klip lama sebelum main klip baharu |
 | Audio contoh perkataan dalam UI | SIAP (Kod) / MENUNGGU FAIL AUDIO | Skrin Ganjaran kini ada butang Dengar untuk contoh perkataan Latin; disembunyikan automatik jika klip tidak wujud (contohnya BM q/x kosong dalam kandungan asal) |
