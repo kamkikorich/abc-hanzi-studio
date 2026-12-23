@@ -1,0 +1,386 @@
+[
+  {
+    "id": "u4e00",
+    "glyph": "一",
+    "pinyin": "yī",
+    "theme": "numbers",
+    "word": {
+      "ms": "satu",
+      "en": "one",
+      "zh": "一 (1)"
+    },
+    "emoji": "1️⃣"
+  },
+  {
+    "id": "u4e8c",
+    "glyph": "二",
+    "pinyin": "èr",
+    "theme": "numbers",
+    "word": {
+      "ms": "dua",
+      "en": "two",
+      "zh": "二 (2)"
+    },
+    "emoji": "2️⃣"
+  },
+  {
+    "id": "u4e09",
+    "glyph": "三",
+    "pinyin": "sān",
+    "theme": "numbers",
+    "word": {
+      "ms": "tiga",
+      "en": "three",
+      "zh": "三 (3)"
+    },
+    "emoji": "3️⃣"
+  },
+  {
+    "id": "u56db",
+    "glyph": "四",
+    "pinyin": "sì",
+    "theme": "numbers",
+    "word": {
+      "ms": "empat",
+      "en": "four",
+      "zh": "四 (4)"
+    },
+    "emoji": "4️⃣"
+  },
+  {
+    "id": "u4e94",
+    "glyph": "五",
+    "pinyin": "wǔ",
+    "theme": "numbers",
+    "word": {
+      "ms": "lima",
+      "en": "five",
+      "zh": "五 (5)"
+    },
+    "emoji": "5️⃣"
+  },
+  {
+    "id": "u516d",
+    "glyph": "六",
+    "pinyin": "liù",
+    "theme": "numbers",
+    "word": {
+      "ms": "enam",
+      "en": "six",
+      "zh": "六 (6)"
+    },
+    "emoji": "6️⃣"
+  },
+  {
+    "id": "u4e03",
+    "glyph": "七",
+    "pinyin": "qī",
+    "theme": "numbers",
+    "word": {
+      "ms": "tujuh",
+      "en": "seven",
+      "zh": "七 (7)"
+    },
+    "emoji": "7️⃣"
+  },
+  {
+    "id": "u516b",
+    "glyph": "八",
+    "pinyin": "bā",
+    "theme": "numbers",
+    "word": {
+      "ms": "lapan",
+      "en": "eight",
+      "zh": "八 (8)"
+    },
+    "emoji": "8️⃣"
+  },
+  {
+    "id": "u4e5d",
+    "glyph": "九",
+    "pinyin": "jiǔ",
+    "theme": "numbers",
+    "word": {
+      "ms": "sembilan",
+      "en": "nine",
+      "zh": "九 (9)"
+    },
+    "emoji": "9️⃣"
+  },
+  {
+    "id": "u5341",
+    "glyph": "十",
+    "pinyin": "shí",
+    "theme": "numbers",
+    "word": {
+      "ms": "sepuluh",
+      "en": "ten",
+      "zh": "十 (10)"
+    },
+    "emoji": "🔟"
+  },
+  {
+    "id": "u4eba",
+    "glyph": "人",
+    "pinyin": "rén",
+    "theme": "body",
+    "word": {
+      "ms": "orang",
+      "en": "person",
+      "zh": "人 (person)"
+    },
+    "emoji": "🧍"
+  },
+  {
+    "id": "u53e3",
+    "glyph": "口",
+    "pinyin": "kǒu",
+    "theme": "body",
+    "word": {
+      "ms": "mulut",
+      "en": "mouth",
+      "zh": "口 (mouth)"
+    },
+    "emoji": "👄"
+  },
+  {
+    "id": "u624b",
+    "glyph": "手",
+    "pinyin": "shǒu",
+    "theme": "body",
+    "word": {
+      "ms": "tangan",
+      "en": "hand",
+      "zh": "手 (hand)"
+    },
+    "emoji": "✋"
+  },
+  {
+    "id": "u76ee",
+    "glyph": "目",
+    "pinyin": "mù",
+    "theme": "body",
+    "word": {
+      "ms": "mata",
+      "en": "eye",
+      "zh": "目 (eye)"
+    },
+    "emoji": "👁️"
+  },
+  {
+    "id": "u8033",
+    "glyph": "耳",
+    "pinyin": "ěr",
+    "theme": "body",
+    "word": {
+      "ms": "telinga",
+      "en": "ear",
+      "zh": "耳 (ear)"
+    },
+    "emoji": "👂"
+  },
+  {
+    "id": "u5927",
+    "glyph": "大",
+    "pinyin": "dà",
+    "theme": "size",
+    "word": {
+      "ms": "besar",
+      "en": "big",
+      "zh": "大 (big)"
+    },
+    "emoji": "🦣"
+  },
+  {
+    "id": "u5c0f",
+    "glyph": "小",
+    "pinyin": "xiǎo",
+    "theme": "size",
+    "word": {
+      "ms": "kecil",
+      "en": "small",
+      "zh": "小 (small)"
+    },
+    "emoji": "🐜"
+  },
+  {
+    "id": "u4e0a",
+    "glyph": "上",
+    "pinyin": "shàng",
+    "theme": "size",
+    "word": {
+      "ms": "atas",
+      "en": "up",
+      "zh": "上 (up)"
+    },
+    "emoji": "⬆️"
+  },
+  {
+    "id": "u4e0b",
+    "glyph": "下",
+    "pinyin": "xià",
+    "theme": "size",
+    "word": {
+      "ms": "bawah",
+      "en": "down",
+      "zh": "下 (down)"
+    },
+    "emoji": "⬇️"
+  },
+  {
+    "id": "u65e5",
+    "glyph": "日",
+    "pinyin": "rì",
+    "theme": "nature",
+    "word": {
+      "ms": "matahari",
+      "en": "sun",
+      "zh": "日 (sun)"
+    },
+    "emoji": "☀️"
+  },
+  {
+    "id": "u6708",
+    "glyph": "月",
+    "pinyin": "yuè",
+    "theme": "nature",
+    "word": {
+      "ms": "bulan",
+      "en": "moon",
+      "zh": "月 (moon)"
+    },
+    "emoji": "🌙"
+  },
+  {
+    "id": "u5c71",
+    "glyph": "山",
+    "pinyin": "shān",
+    "theme": "nature",
+    "word": {
+      "ms": "gunung",
+      "en": "mountain",
+      "zh": "山 (mountain)"
+    },
+    "emoji": "⛰️"
+  },
+  {
+    "id": "u6c34",
+    "glyph": "水",
+    "pinyin": "shuǐ",
+    "theme": "nature",
+    "word": {
+      "ms": "air",
+      "en": "water",
+      "zh": "水 (water)"
+    },
+    "emoji": "💧"
+  },
+  {
+    "id": "u706b",
+    "glyph": "火",
+    "pinyin": "huǒ",
+    "theme": "nature",
+    "word": {
+      "ms": "api",
+      "en": "fire",
+      "zh": "火 (fire)"
+    },
+    "emoji": "🔥"
+  },
+  {
+    "id": "u6728",
+    "glyph": "木",
+    "pinyin": "mù",
+    "theme": "nature",
+    "word": {
+      "ms": "kayu",
+      "en": "wood",
+      "zh": "木 (wood)"
+    },
+    "emoji": "🌳"
+  },
+  {
+    "id": "u571f",
+    "glyph": "土",
+    "pinyin": "tǔ",
+    "theme": "nature",
+    "word": {
+      "ms": "tanah",
+      "en": "earth",
+      "zh": "土 (earth)"
+    },
+    "emoji": "🌱"
+  },
+  {
+    "id": "u7238",
+    "glyph": "爸",
+    "pinyin": "bà",
+    "theme": "family",
+    "word": {
+      "ms": "ayah",
+      "en": "dad",
+      "zh": "爸 (dad)"
+    },
+    "emoji": "👨"
+  },
+  {
+    "id": "u5988",
+    "glyph": "妈",
+    "pinyin": "mā",
+    "theme": "family",
+    "word": {
+      "ms": "ibu",
+      "en": "mum",
+      "zh": "妈 (mum)"
+    },
+    "emoji": "👩"
+  },
+  {
+    "id": "u725b",
+    "glyph": "牛",
+    "pinyin": "niú",
+    "theme": "animals",
+    "word": {
+      "ms": "lembu",
+      "en": "cow",
+      "zh": "牛 (cow)"
+    },
+    "emoji": "🐮"
+  },
+  {
+    "id": "u7f8a",
+    "glyph": "羊",
+    "pinyin": "yáng",
+    "theme": "animals",
+    "word": {
+      "ms": "kambing",
+      "en": "goat",
+      "zh": "羊 (goat)"
+    },
+    "emoji": "🐐"
+  },
+  {
+    "id": "u9a6c",
+    "glyph": "马",
+    "pinyin": "mǎ",
+    "theme": "animals",
+    "word": {
+      "ms": "kuda",
+      "en": "horse",
+      "zh": "马 (horse)"
+    },
+    "emoji": "🐴"
+  },
+  {
+    "id": "u9c7c",
+    "glyph": "鱼",
+    "pinyin": "yú",
+    "theme": "animals",
+    "word": {
+      "ms": "ikan",
+      "en": "fish",
+      "zh": "鱼 (fish)"
+    },
+    "emoji": "🐟"
+  }
+]

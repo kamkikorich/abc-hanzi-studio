@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ABC &amp; Hanzi Studio</string>
+    <string name="home_subtitle">Trace, listen, and earn stars!</string>
+    <string name="choose_language_title">Choose Your Language</string>
+    <string name="lang_ms">Bahasa Melayu</string>
+    <string name="lang_en">English</string>
+    <string name="lang_zh">中文 (简体)</string>
+
+    <string name="cat_lower">abc</string>
+    <string name="cat_lower_desc">Small Letters</string>
+    <string name="cat_upper">ABC</string>
+    <string name="cat_upper_desc">Big Letters</string>
+    <string name="cat_hanzi">汉字</string>
+    <string name="cat_hanzi_desc">32 Hanzi</string>
+
+    <string name="total_stars">%1$d Stars</string>
+    <string name="back">Back</string>
+    <string name="listen">Listen</string>
+    <string name="demo">Show me</string>
+    <string name="retry">Try again</string>
+    <string name="next">Next</string>
+    <string name="map">Map</string>
+    <string name="great">Great job!</string>
+    <string name="stars_earned">You earned %1$d stars!</string>
+    <string name="settings">Settings</string>
+
+    <string name="parent_gate_title">Parents Only</string>
+    <string name="parent_gate_hold_hint">Press and hold for 3 seconds</string>
+    <string name="parent_gate_hold_button">Hold</string>
+    <string name="parent_gate_math_hint">Solve to open Settings: %1$d + %2$d = ?</string>
+    <string name="parent_gate_try_again">Try another question!</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+
+    <string name="settings_language">Language</string>
+    <string name="settings_sound">Sound &amp; Voice</string>
+    <string name="settings_sound_on">On</string>
+    <string name="settings_sound_off">Off</string>
+    <string name="settings_difficulty">Difficulty</string>
+    <string name="diff_easy">Easy</string>
+    <string name="diff_normal">Normal</string>
+    <string name="diff_hard">Hard</string>
+    <string name="settings_reset">Reset Progress</string>
+    <string name="settings_reset_confirm_title">Reset all stars?</string>
+    <string name="settings_reset_confirm_body">All saved stars will be cleared from this device.</string>
+    <string name="settings_reset_done">Progress reset.</string>
+    <string name="settings_licenses">Licenses</string>
+    <string name="settings_debug_preview">Stroke Preview (Debug)</string>
+    <string name="settings_tts_missing">Some Text-to-Speech voices are not installed on this device. Bundled audio will be used when available, otherwise Listen may be disabled for that language.</string>
+
+    <string name="licenses_title">Open Source Licenses</string>
+    <string name="licenses_attribution">Hanzi stroke data is from hanzi-writer-data v2.0.1 (sourced from Make Me a Hanzi) under the Arphic Public License.</string>
+    <string name="debug_preview_title">Stroke Preview (Debug)</string>
+    <string name="debug_strokes_count">%1$d strokes</string>
+
+    <string name="theme_numbers">Numbers</string>
+    <string name="theme_body">Body</string>
+    <string name="theme_size">Size &amp; Direction</string>
+    <string name="theme_nature">Nature</string>
+    <string name="theme_family">Family</string>
+    <string name="theme_animals">Animals</string>
+</resources>

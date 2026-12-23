@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ABC &amp; Hanzi Studio</string>
+    <string name="home_subtitle">Surih, dengar dan kumpul bintang!</string>
+    <string name="choose_language_title">Pilih Bahasa Anda</string>
+    <string name="lang_ms">Bahasa Melayu</string>
+    <string name="lang_en">English</string>
+    <string name="lang_zh">中文 (简体)</string>
+
+    <string name="cat_lower">abc</string>
+    <string name="cat_lower_desc">Huruf Kecil</string>
+    <string name="cat_upper">ABC</string>
+    <string name="cat_upper_desc">Huruf Besar</string>
+    <string name="cat_hanzi">汉字</string>
+    <string name="cat_hanzi_desc">32 Hanzi</string>
+
+    <string name="total_stars">%1$d Bintang</string>
+    <string name="back">Kembali</string>
+    <string name="listen">Dengar</string>
+    <string name="demo">Tunjuk</string>
+    <string name="retry">Cuba lagi</string>
+    <string name="next">Seterusnya</string>
+    <string name="map">Peta</string>
+    <string name="great">Syabas!</string>
+    <string name="stars_earned">Anda dapat %1$d bintang!</string>
+    <string name="settings">Tetapan</string>
+
+    <string name="parent_gate_title">Ibu Bapa Sahaja</string>
+    <string name="parent_gate_hold_hint">Tekan dan tahan selama 3 saat</string>
+    <string name="parent_gate_hold_button">Tahan</string>
+    <string name="parent_gate_math_hint">Jawab untuk buka Tetapan: %1$d + %2$d = ?</string>
+    <string name="parent_gate_try_again">Cuba soalan lain!</string>
+    <string name="cancel">Batal</string>
+    <string name="confirm">Sahkan</string>
+
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_sound">Bunyi &amp; Suara</string>
+    <string name="settings_sound_on">Hidup</string>
+    <string name="settings_sound_off">Mati</string>
+    <string name="settings_difficulty">Tahap Kesukaran</string>
+    <string name="diff_easy">Mudah</string>
+    <string name="diff_normal">Biasa</string>
+    <string name="diff_hard">Sukar</string>
+    <string name="settings_reset">Set Semula Kemajuan</string>
+    <string name="settings_reset_confirm_title">Padam semua bintang?</string>
+    <string name="settings_reset_confirm_body">Semua bintang yang disimpan akan dipadam dari peranti ini.</string>
+    <string name="settings_reset_done">Kemajuan diset semula.</string>
+    <string name="settings_licenses">Lesen</string>
+    <string name="settings_debug_preview">Pratonton Strok (Debug)</string>
+    <string name="settings_tts_missing">Sesetengah suara Text-to-Speech tiada pada peranti ini. Audio terbina akan digunakan jika ada, jika tidak butang Dengar akan dilumpuhkan untuk bahasa tersebut.</string>
+
+    <string name="licenses_title">Lesen Sumber Terbuka</string>
+    <string name="licenses_attribution">Data strok Hanzi diperoleh daripada hanzi-writer-data v2.0.1 (daripada Make Me a Hanzi) di bawah Arphic Public License.</string>
+    <string name="debug_preview_title">Pratonton Strok (Debug)</string>
+    <string name="debug_strokes_count">%1$d strok</string>
+
+    <string name="theme_numbers">Nombor</string>
+    <string name="theme_body">Badan</string>
+    <string name="theme_size">Arah &amp; Saiz</string>
+    <string name="theme_nature">Alam</string>
+    <string name="theme_family">Keluarga</string>
+    <string name="theme_animals">Haiwan</string>
+</resources>

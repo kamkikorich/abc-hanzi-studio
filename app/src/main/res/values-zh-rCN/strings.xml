@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ABC &amp; Hanzi Studio</string>
+    <string name="home_subtitle">描红、听读、赢星星！</string>
+    <string name="choose_language_title">选择语言</string>
+    <string name="lang_ms">Bahasa Melayu</string>
+    <string name="lang_en">English</string>
+    <string name="lang_zh">中文 (简体)</string>
+
+    <string name="cat_lower">abc</string>
+    <string name="cat_lower_desc">小写字母</string>
+    <string name="cat_upper">ABC</string>
+    <string name="cat_upper_desc">大写字母</string>
+    <string name="cat_hanzi">汉字</string>
+    <string name="cat_hanzi_desc">32个汉字</string>
+
+    <string name="total_stars">%1$d 颗星</string>
+    <string name="back">返回</string>
+    <string name="listen">听</string>
+    <string name="demo">示范</string>
+    <string name="retry">再试一次</string>
+    <string name="next">下一个</string>
+    <string name="map">地图</string>
+    <string name="great">真棒！</string>
+    <string name="stars_earned">获得了 %1$d 颗星！</string>
+    <string name="settings">设置</string>
+
+    <string name="parent_gate_title">家长专用</string>
+    <string name="parent_gate_hold_hint">请按住按钮 3 秒钟</string>
+    <string name="parent_gate_hold_button">按住</string>
+    <string name="parent_gate_math_hint">请答题打开设置：%1$d + %2$d = ?</string>
+    <string name="parent_gate_try_again">再试一题吧！</string>
+    <string name="cancel">取消</string>
+    <string name="confirm">确认</string>
+
+    <string name="settings_language">语言</string>
+    <string name="settings_sound">声音与语音</string>
+    <string name="settings_sound_on">开启</string>
+    <string name="settings_sound_off">关闭</string>
+    <string name="settings_difficulty">难度</string>
+    <string name="diff_easy">简单</string>
+    <string name="diff_normal">普通</string>
+    <string name="diff_hard">困难</string>
+    <string name="settings_reset">重置进度</string>
+    <string name="settings_reset_confirm_title">清除所有星星？</string>
+    <string name="settings_reset_confirm_body">此设备上保存的所有星星进度将被清除。</string>
+    <string name="settings_reset_done">进度已重置。</string>
+    <string name="settings_licenses">开源许可</string>
+    <string name="settings_debug_preview">笔画预览（调试）</string>
+    <string name="settings_tts_missing">此设备未安装部分文字转语音声音包。若无内置音频，该语言的“听”按钮将被禁用。</string>
+
+    <string name="licenses_title">开源许可</string>
+    <string name="licenses_attribution">汉字笔画数据来自 hanzi-writer-data v2.0.1（源自 Make Me a Hanzi），遵循 Arphic Public License。</string>
+    <string name="debug_preview_title">笔画预览（调试）</string>
+    <string name="debug_strokes_count">%1$d 画</string>
+
+    <string name="theme_numbers">数字</string>
+    <string name="theme_body">身体</string>
+    <string name="theme_size">方向与大小</string>
+    <string name="theme_nature">自然</string>
+    <string name="theme_family">家庭</string>
+    <string name="theme_animals">动物</string>
+</resources>

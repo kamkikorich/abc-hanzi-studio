@@ -1,0 +1,15 @@
+# Log Keputusan Teknikal (`docs/DECISIONS.md`)
+
+Merekod semua keputusan reka bentuk, versi pustaka yang dikunci, dan pelan sandaran supaya ejen AI lain tidak membuat andaian bercanggah.
+
+| Tarikh | Kod | Keputusan | Rasional |
+| :--- | :--- | :--- | :--- |
+| 2026-12-23 | D001 | Stack AGP `9.0.1`, Kotlin `2.3.20`, Gradle `9.1.0`, Compose BOM `2026.03.01` | Sama seperti projek terbukti tempatan `WajutechGifMaker` yang berjaya dibina dengan SDK 36; wrapper Gradle 9.1.0 sudah ada dalam cache `~/.gradle`. AGP 9.0.1 menggunakan sokongan Kotlin terbina dalam (*built-in Kotlin*), jadi plugin `org.jetbrains.kotlin.android` TIDAK ditambah. |
+| 2026-12-23 | D002 | Versi pustaka tambahan dikunci dari semakan Maven/NPM sebenar | `androidx.datastore:datastore-preferences:1.3.0`, `org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0`, `hanzi-writer-data@2.0.1`. |
+| 2026-12-23 | D003 | Locale persistence guna `attachBaseContext` + cermin `SharedPreferences` kecil bersama `DataStore` | `DataStore` adalah asinkron, manakala `Activity.attachBaseContext()` memerlukan bacaan segerak untuk menukar bahasa (`ms`, `en`, `zh-CN`) sebelum skrin pertama dilukis — memastikan **A1** kekal 100% pada API 24–36 termasuk selepas app ditutup paksa. |
+| 2026-12-23 | D004 | Enjin audio `AudioPlayer` utamakan `res/raw/<lang>_<id>.ogg` + *fallback* Android `TextToSpeech` | Menepati PRD Seksyen 8 & 9. Klip OGG dijana semasa *build-time* menggunakan `edge-tts` & `ffmpeg` jika ada internet; bunyi pentatonik + tepukan dijana secara sintetik luar talian. Jika sesuatu klip tiada, `TextToSpeech` mengambil alih secara telus. |
+| 2026-12-23 | D005 | Susun atur potret responsif (`BoxWithConstraints`) dengan sasaran sentuh `>= 64dp` | Memastikan skrin telefon 5 inci (`360×640dp`) dan tablet 10 inci (`800×1280dp`) bebas kandungan terpotong (**A11**). |
+| 2026-12-23 | D006 | Pemetaan koordinat Hanzi ke grid `1000×1000` | Formula PRD Seksyen 6: `x' = x * (1000f / 1024f)` dan `y' = (900f - y) * (1000f / 1024f)`. |
+| 2026-12-23 | D007 | Penulisan semula `app/build.gradle.kts` guna R8 (`isMinifyEnabled = true`, `isShrinkResources = true`) untuk binaan `release` | Mengecilkan saiz AAB sambil melindungi kelas `@Serializable` melalui `app/proguard-rules.pro`. |
+| 2026-12-23 | D008 | Format audio `res/raw/*.ogg` ditukar daripada `libopus` kepada **Ogg Vorbis (`libvorbis`, 44.1 kHz mono, puncak `-1.0 dB`)** + `AudioAttributes(USAGE_MEDIA)` | Memastikan keserasian penuh `MediaPlayer` & `SoundPool` pada API 24–36 dan tahap kelantangan jelas (`mean_volume -21.5 dB / max_volume -3.5 dB` disahkan melalui monitor PipeWire emulator). |
+| 2026-12-23 | D009 | Tambah `res/raw/keep.xml` (`tools:keep="@raw/*"`) & konfigurasi `signingConfigs.release` pilihan luar repo | `isShrinkResources = true` sebelum ini memangkas 93 klip `.ogg` kerana dimuatkan melalui `getIdentifier()`. Fail `keep.xml` memastikan semua 93 klip kekal dalam APK & AAB release. Keystore disimpan di luar repo (`/home/walt/.android/abc-hanzi-studio-release.jks`, `chmod 600`) dengan sandaran kata laluan dalam KDE Secret Service. |
