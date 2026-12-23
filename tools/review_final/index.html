@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Semakan Akhir — 137 Klip v1.0.1</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;max-width:1200px;margin:0 auto;padding:20px}
+h1{font-size:1.35rem}
+h2.sect{margin:26px 0 10px;font-size:1.1rem;color:#7dd3fc;border-top:1px solid #334155;padding-top:18px}
+.info{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px 16px;margin-bottom:14px;line-height:1.65;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px}
+.card h3{margin:0 0 4px;font-size:1.3rem;display:inline-block}
+.badge{float:right;font-size:.72rem;padding:2px 8px;border-radius:99px;background:#334155}
+audio{width:100%;height:30px;margin-top:4px}
+.verdict{margin-top:8px;display:flex;gap:8px}
+button{flex:1;padding:7px;border:none;border-radius:6px;font-weight:700;cursor:pointer;font-size:.85rem}
+.pass{background:#14532d;color:#bbf7d0}.pass.sel{background:#16a34a;color:#fff}
+.fail{background:#7f1d1d;color:#fecaca}.fail.sel{background:#dc2626;color:#fff}
+#summary{position:sticky;top:0;background:#0f172add;padding:10px 0;z-index:5;border-bottom:1px solid #334155;backdrop-filter:blur(4px)}
+#failsOut{font-family:monospace;font-size:.8rem;color:#fca5a5;word-break:break-all}
+</style>
+</head>
+<body>
+<h1>Semakan Akhir v1.0.1 — 137 klip speech dalam app</h1>
+<div class="info">
+Inilah audio sebenar yang dibungkus dalam APK v1.0.1. Dengar dan tanda mana-mana yang <b style="color:#f87171">GAGAL</b> —
+klip yang gagal akan dijana semula secara individu (kos sen sahaja) dan dikemas kini dalam versi seterusnya.
+</div>
+<div id="summary"><b>Markah:</b> <span id="score">0 dinilai</span> — <b>Gagal:</b> <span id="failsOut">-</span></div>
+<div id="root"></div>
+<script>
+const state = {};
+const TITLES = {abjad_ms:'Abjad Bahasa Melayu',abjad_en:'Abjad English',kata_contoh_ms:'Contoh Perkataan Melayu',kata_contoh_en:'Contoh Perkataan English',hanzi:'Hanzi',pujian:'Pujian'};
+fetch('data.json').then(r=>r.json()).then(groups=>{
+  const root = document.getElementById('root');
+  let total = 0;
+  for (const [g, items] of Object.entries(groups)) {
+    total += items.length;
+    const h2 = document.createElement('h2'); h2.className='sect';
+    h2.textContent = (TITLES[g]||g) + ' (' + items.length + ')';
+    root.appendChild(h2);
+    const grid = document.createElement('div'); grid.className='grid';
+    for (const it of items) {
+      const card = document.createElement('div');
+      card.className='card';
+      card.innerHTML = `
+        <span class="badge">${it.sub||it.id}</span>
+        <h3>${it.label}</h3>
+        <audio controls preload="none" src="audio/${it.id}.ogg"></audio>
+        <div class="verdict">
+          <button class="pass" data-l="${it.id}" data-v="pass">LULUS</button>
+          <button class="fail" data-l="${it.id}" data-v="fail">GAGAL</button>
+        </div>`;
+      grid.appendChild(card);
+    }
+    root.appendChild(grid);
+  }
+  window.__total = total;
+  document.getElementById('score').textContent = `0 / ${total}`;
+});
+function refresh() {
+  const fails = Object.keys(state).filter(l => state[l] === 'fail');
+  const passes = Object.keys(state).filter(l => state[l] === 'pass').length;
+  document.getElementById('score').textContent = passes + ' lulus, ' + fails.length + ' gagal / ' + (window.__total||'?');
+  document.getElementById('failsOut').textContent = fails.length ? fails.join(',') : '-';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || !b.dataset.l) return;
+  state[b.dataset.l] = b.dataset.v;
+  b.closest('.card').querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b));
+  refresh();
+});
+</script>
+</body>
+</html>
